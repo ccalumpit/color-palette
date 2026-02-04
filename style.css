@@ -1,0 +1,132 @@
+/*ctrl+shift P for import*/
+@import url(https://fonts.googleapis.com/css?family=Poppins:100,100italic,200,200italic,300,300italic,regular,italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic);
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+body{
+    background: linear-gradient(90deg, #b4dcff, #ffb7b7); /*90deg = vertical; 180deg = horizontal*/
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+.container{
+    background-color: white;
+    border-radius: 1rem;
+    padding: 2rem;
+    width: 100%;
+    max-width: 800px;
+    box-shadow: 0 10px 25px #696969;
+    position: relative;
+}
+@property --angle{
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+.container::after, .container::before{
+    content: "";
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    background-image: conic-gradient(from var(--angle), pink, #ffcf77, #ffff8c, #9effa6, #a3d4ff, violet, pink);
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    z-index: -1;
+    padding: 10px;
+    border-radius: inherit;
+    animation: 3s spin linear infinite;
+}
+.container::before{
+    filter: blur(1.5rem);
+}
+@keyframes spin{
+    from{
+        --angle: 0deg;
+    }
+    to{
+        --angle: 360deg;
+    }
+}
+h1{
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #333;
+    position: relative;
+    padding-bottom: 0.5rem;
+}
+/*pseudo element*/
+h1::after{
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%; /*50% kay sir*/
+    height: 3px;
+    background: linear-gradient(90deg, #b4dcff, #ffb7b7);
+    border-radius: 2px;
+}
+#generator-btn{
+    background: linear-gradient(90deg, #b4dcff, #ffb7b7);
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 500;
+    margin-bottom: 2rem;
+    font-size: 1rem;
+}
+/*pseudo class*/
+#generator-btn:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 3px 8px #333;
+}
+#generate:active{
+    transform: translateY(0);
+}
+.palette-cont{
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr; /*fraction of an area; .repeat(auto-fit, minmax(130px, 1fr)*/
+}
+.color-box{
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px #333;
+    transition: transform 0.2rem;
+}
+.color-box:hover{
+    transform: translateY(-5px);
+}
+.color{
+    height: 120px;
+    cursor: pointer;
+}
+.color-info{
+    background-color: white;
+    padding: 0.7rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.9rem;
+}
+.hex-val{
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+.copy-btn{
+    cursor: pointer;
+    color: #696969;
+    transition: color 0.3s ease;
+}
+.copy-btn:hover{
+    color: #ffb7b7;
+}
